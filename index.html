@@ -1,0 +1,126 @@
+<!doctype html>
+<html lang="th">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#080808">
+  <meta name="description" content="ถ่ายรูป ตอบ 3 คำถาม แล้วรับภาพ Photobooth 9 คาแรกเตอร์ของคุณ">
+  <meta name="referrer" content="strict-origin-when-cross-origin">
+  <title>คุณเป็นคนทรงไหน? — ตั้งวง ชงเล่า</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Prompt:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+  <div class="scene" aria-hidden="true"></div>
+  <div class="wrap">
+    <header>
+      <img class="logo" src="assets/logo.webp" alt="ตั้งวง ชงเล่า">
+      <div class="edition"><b>01</b> / FIND YOUR TYPE</div>
+    </header>
+    <main>
+      <section class="hero" id="hero">
+        <div>
+          <div class="eyebrow">3 QUESTIONS · 9 CHARACTERS</div>
+          <h1>คุณเป็นคน<span class="accent">ทรงไหน?</span></h1>
+          <p class="lede">ถ่ายรูป ตอบ 3 คำถาม แล้วรับภาพ Photobooth พร้อมชื่อทรงและแบรนด์ประจำตัว</p>
+          <div class="hero-actions">
+            <button class="btn btn-primary" id="startBtn" type="button">เริ่มเล่น ↗</button>
+            <span class="tiny">ใช้เวลาไม่นาน · สำหรับผู้มีอายุ 20 ปีขึ้นไป</span>
+          </div>
+        </div>
+        <div class="stamp">
+          <div class="kicker">YOUR NIGHT-OUT DNA</div>
+          <div class="stamp-title">9 ทรง<br>ในแบบคุณ</div>
+          <div class="stamp-rule"></div>
+          <p class="tiny">ค้นพบ 9 คาแรกเตอร์ พร้อมชื่อแบรนด์และสูตรประจำทรง</p>
+        </div>
+      </section>
+
+      <section class="view" id="cameraView">
+        <div class="panel">
+          <div class="panel-head">
+            <div class="kicker">STEP 01 · YOUR PHOTO</div>
+            <h2>เริ่มด้วยรูปของคุณ</h2>
+            <p class="sub">ถ่ายรูปหรือเลือกรูปจากเครื่อง แล้วตรวจดูตัวอย่างก่อนยืนยัน</p>
+          </div>
+          <label class="consent-line"><input type="checkbox" id="ageGate"><span>ฉันยืนยันว่ามีอายุ 20 ปีขึ้นไป</span></label>
+          <div class="camera-frame" id="cameraFrame">
+            <div class="camera-placeholder" id="cameraPlaceholder">กด “เปิดกล้องหน้า” หรือเลือกรูปจากอุปกรณ์<br>แนะนำให้เห็นใบหน้าชัด ไม่มีคนอื่นในภาพ</div>
+            <video id="cameraVideo" autoplay muted playsinline class="hidden"></video>
+            <img id="selfiePreview" class="hidden" alt="ตัวอย่างรูปเซลฟี">
+          </div>
+          <div class="camera-actions">
+            <button class="btn btn-primary" id="openCameraBtn" type="button" disabled>เปิดกล้องหน้า</button>
+            <button class="btn btn-secondary hidden" id="captureBtn" type="button">ถ่ายรูป</button>
+            <label class="btn btn-secondary disabled" id="uploadLabel" for="photoFile">เลือกรูปจากเครื่อง</label>
+            <input id="photoFile" type="file" accept="image/*" capture="user" class="hidden" disabled>
+          </div>
+          <div class="camera-actions camera-actions-bottom">
+            <button class="btn btn-secondary hidden" id="retakeBtn" type="button">ถ่ายใหม่</button>
+            <button class="btn btn-primary" id="continueBtn" type="button" disabled>ใช้รูปนี้และตอบคำถาม →</button>
+          </div>
+          <p class="status" id="cameraStatus" role="status" aria-live="polite"></p>
+          <p class="privacy-note">รูปของคุณใช้จัดวางลงในกรอบบนอุปกรณ์นี้เท่านั้น ไม่ถูกอัปโหลดหรือบันทึกลง Google Sheets และไม่มีการสร้างภาพด้วย AI</p>
+        </div>
+      </section>
+
+      <section class="view" id="quizView">
+        <div class="quiz-top"><span>ค้นหาคาแรกเตอร์ของคุณ</span><span><strong id="stepText">คำถาม 01</strong> / 03</span></div>
+        <div class="progress"><span id="progressFill" style="width:33.333%"></span></div>
+        <div class="panel quiz-panel">
+          <div class="q-no" id="qNo">QUESTION 01</div>
+          <h2 class="q-title" id="qTitle"></h2>
+          <div class="answers" id="answers"></div>
+          <div class="quiz-actions">
+            <button class="back" id="backBtn" type="button">← ย้อนกลับ</button>
+            <button class="btn btn-primary" id="nextBtn" type="button" disabled>ข้อต่อไป →</button>
+          </div>
+          <p class="privacy-note">เกมนี้ทำขึ้นเพื่อความบันเทิง ไม่ใช่แบบทดสอบบุคลิกภาพทางวิทยาศาสตร์</p>
+        </div>
+      </section>
+
+      <section class="view" id="resultView">
+        <div class="panel result-panel">
+          <div class="kicker">YOUR NIGHT-OUT TYPE IS</div>
+          <h2 class="result-type" id="resultType">ทรงคลาสสิก</h2>
+          <div class="result-brand" id="resultBrand">แสงโสม</div>
+          <div class="result-recipe" id="resultRecipe">แสงโสม + โซดา + น้ำ</div>
+          <div class="photobooth" id="photoboothPreview" aria-label="ภาพ Photobooth ของคุณ">
+            <img id="photoboothOutput" class="photobooth-output hidden" alt="ภาพ Photobooth พร้อมรูป กรอบ ชื่อทรง และสูตรประจำทรง">
+            <div class="photobooth-loading" id="photoboothLoading">กำลังประกอบภาพ Photobooth…</div>
+          </div>
+          <p class="sub">ภาพของคุณพร้อมบันทึกหรือแชร์แล้ว</p>
+          <p class="status" id="aiStatus" role="status" aria-live="polite"></p>
+          <div class="result-actions">
+            <button class="btn btn-secondary" id="downloadBtn" type="button" disabled>บันทึกภาพ PNG ↓</button>
+            <button class="btn btn-secondary" id="shareImageBtn" type="button" disabled>แชร์ภาพ ↗</button>
+            <button class="btn btn-secondary" id="restartBtn" type="button">เล่นอีกครั้ง ↻</button>
+          </div>
+          <p class="legal">สำหรับผู้มีอายุ 20 ปีขึ้นไป · ภาพนี้จัดวางรูปของคุณลงในกรอบ Photobooth โดยไม่เปลี่ยนใบหน้า</p>
+        </div>
+      </section>
+    </main>
+    <footer>
+      <span>ตั้งวง ชงเล่า · FIND YOUR TYPE, OWN YOUR VIBE</span>
+      <button class="privacy-settings" id="privacySettingsBtn" type="button">ตั้งค่าความเป็นส่วนตัว</button>
+    </footer>
+  </div>
+
+  <aside class="analytics-consent hidden" id="analyticsConsent" role="dialog" aria-labelledby="analyticsConsentTitle" aria-describedby="analyticsConsentText">
+    <div class="analytics-copy">
+      <strong id="analyticsConsentTitle">ขออนุญาตเก็บสถิติกิจกรรมลง Google Sheets</strong>
+      <p id="analyticsConsentText">หากยินยอม เราจะบันทึกวันเวลา จำนวนกิจกรรม ประเภทอุปกรณ์ ระบบปฏิบัติการ เบราว์เซอร์ และพื้นที่ระดับเมือง/จังหวัดโดยประมาณจาก IP ผ่านผู้ให้บริการ GeoJS (ไม่ใช้ GPS และไม่บันทึก IP ลงชีต) รวมถึงผลลัพธ์ทรงที่ได้ เราไม่เก็บรูปภาพหรือคำตอบรายข้อ คุณปฏิเสธได้และยังเล่นกิจกรรมได้ตามปกติ</p>
+    </div>
+    <div class="analytics-actions">
+      <button class="btn btn-primary" id="acceptAnalyticsBtn" type="button">ยินยอมให้บันทึกสถิติ</button>
+      <button class="btn btn-secondary" id="declineAnalyticsBtn" type="button">ไม่ยินยอม</button>
+    </div>
+  </aside>
+
+  <canvas id="photoCanvas" class="hidden"></canvas>
+  <script src="js/config.js"></script>
+  <script src="js/app.js" defer></script>
+</body>
+</html>
